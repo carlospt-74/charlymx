@@ -6,7 +6,7 @@ const accDark = t.accentFg === '#14171f';
 const statsLabels = t.statLabels;
 ---
 <div class="wrap">
-  <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.nextOpponent} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId}>
+  <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.nextOpponent} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId} data-final={t.final && t.provider === 'sportwey' ? '1' : undefined}>
     <div class="shero-pattern" style={`background:${t.pattern}`}></div>
     <div class="shero-body">
       <a href="/" class="shero-back" style={`color:${t.sub}`}>← Inicio · {t.league}</a>
@@ -15,6 +15,8 @@ const statsLabels = t.statLabels;
       <span class="shero-note" style={`color:${t.sub}`} data-note></span>
     </div>
   </section>
+
+  {t.final && t.provider === 'sportwey' && <div class="final-banner" data-final-banner hidden></div>}
 
   <div class={`sgrid${t.provider === 'sportwey' ? ' sgrid-wide' : ''}`}>
     {t.provider === 'sportwey' && <div class="lj" data-lastround hidden></div>}
@@ -47,7 +49,7 @@ const statsLabels = t.statLabels;
 </div>
 
 <script>
-  import { f1Driver, sportweyTeam, resolveTeam, schedule, standingsGroup, groupName, standing, sv, nv, fDay, fShort, fHour, esc, mlbTeam } from '../lib/sports';
+  import { isToday, f1Driver, sportweyTeam, resolveTeam, schedule, standingsGroup, groupName, standing, sv, nv, fDay, fShort, fHour, esc, mlbTeam } from '../lib/sports';
   import type { Game, Row } from '../lib/sports';
 
   const root = document.querySelector<HTMLElement>('[data-sport]');
@@ -55,6 +57,7 @@ const statsLabels = t.statLabels;
 
   async function run(root: HTMLElement) {
     const { path, espn, abbr, name, provider, sport, leagueid, nextopp } = root.dataset as Record<string, string>;
+    const isFinal = root.dataset.final === '1';
     const soccer = !!root.dataset.soccer;
     const cutAt = Number(root.dataset.cut || 0);
     const maxRes = Number(root.dataset.max || 0);
@@ -65,10 +68,50 @@ const statsLabels = t.statLabels;
     // Pintado compartido: sirve igual para ESPN y para la API de MLB
     const mapUrl = (g: Game) => (g.lat && g.lng ? `https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lng}` : '');
     const pin = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    const trophy = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>';
+    let finalTimer = 0;
+    const confetti = () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('finalConfetti')) return;
+      try { sessionStorage.setItem('finalConfetti', '1'); } catch {}
+      const box = document.createElement('div');
+      box.className = 'confetti';
+      box.setAttribute('aria-hidden', 'true');
+      const colors = ['#d62828', '#0b2a5b', '#f2b705', '#ffffff'];
+      for (let i = 0; i < 28; i++) {
+        const s = document.createElement('i');
+        s.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % 4]};animation-delay:${(Math.random() * 0.8).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s`;
+        box.appendChild(s);
+      }
+      document.body.appendChild(box);
+      setTimeout(() => box.remove(), 4500);
+    };
+    const paintFinal = (g?: Game) => {
+      const el = document.querySelector<HTMLElement>('[data-final-banner]');
+      if (!el || !g) return;
+      const short = name.trim().split(/\s+/)[0];
+      const today = !g.tbd && isToday(g.date);
+      const when = g.tbd ? 'Hora por confirmar' : `${today ? 'Hoy' : fDay(g.date)} · ${fHour(g.date)}`;
+      const tick = () => {
+        const left = g.date.getTime() - Date.now();
+        const c = el.querySelector<HTMLElement>('[data-count]');
+        if (!c || g.tbd) return;
+        if (left > 0 && left < 864e5) { const h = Math.floor(left / 36e5), m = Math.ceil((left % 36e5) / 6e4); c.textContent = h ? `Faltan ${h} h ${m % 60} min` : `Faltan ${m} min`; }
+        else if (left <= 0 && left > -36e5) c.textContent = '¡Se juega ahora!';
+        else c.textContent = '';
+      };
+      el.innerHTML = `<div class="fb-icon">${trophy}</div>
+        <div class="fb-main"><small>${today ? 'HOY ES LA FINAL' : 'LA FINAL'}</small><b>${esc(short)} vs ${esc(g.opp)}</b>
+          <span>${esc(when)}${g.tbd ? '' : ' · <em data-count></em>'}</span></div>
+        <p class="fb-msg">Hoy se juega todo. ¡Vamos ${esc(short)}!</p>`;
+      el.hidden = false;
+      tick(); clearInterval(finalTimer); finalTimer = window.setInterval(tick, 30000);
+      if (today) confetti();
+    };
     const paintNext = (next: Game[]) => {
+      if (isFinal) paintFinal(next[0]);
       $('[data-next]').innerHTML = next.length ? next.map((g, i) => g.unit === 'Jornada' ? `
-        <div class="snext sn-j ${i === 0 ? 'first' : ''}">
-          <div class="sn-top"><small>JORNADA ${g.week}</small><b>${esc(fDay(g.date))} · ${g.tbd ? 'Hora por confirmar' : esc(fHour(g.date))}</b></div>
+        <div class="snext sn-j ${i === 0 ? 'first' : ''}${isFinal && i === 0 ? ' sn-final' : ''}">
+          <div class="sn-top"><small>${isFinal && i === 0 ? '🏆 LA FINAL' : 'JORNADA ' + g.week}</small><b>${esc(fDay(g.date))} · ${g.tbd ? 'Hora por confirmar' : esc(fHour(g.date))}</b></div>
           <div class="sn-vs">${esc(g.team || name)} ${g.home ? 'vs' : 'en'} ${esc(g.opp)}</div>
           ${g.venue || g.pending ? `<div class="sn-venue">${pin}<div><small>Cancha</small><br>${g.pending ? 'Por confirmar' : esc(g.venue)}</div>${mapUrl(g) ? `<a class="sn-map" href="${mapUrl(g)}" target="_blank" rel="noopener">Cómo llegar ↗</a>` : ''}</div>` : ''}
         </div>` : `
@@ -109,6 +152,9 @@ const statsLabels = t.statLabels;
         <div class="ic-line"><span>Puntos a favor / en contra</span><b>${r.pf} / ${r.pa}</b></div>
         <div class="ic-line"><span>Diferencial</span><b>${r.pf - r.pa > 0 ? '+' : ''}${r.pf - r.pa}</b></div>
         ${r.met ? '' : '<div class="ic-note">Aún no se enfrentan en este torneo.</div>'}</div>` : '';
+      const h = r?.h2h || [];
+      $('[data-rival]').innerHTML += r && h.length ? `<div class="icard"><small>Cara a cara · vs ${esc(r.name)}</small>
+        ${h.map((x: any) => `<div class="ic-line${x === h[0] ? ' first' : ''}"><span>${esc(fDay(x.date))} · ${x.home ? 'local' : 'visita'}</span><b class="${x.us > x.them ? 'h2h-w' : x.us < x.them ? 'h2h-l' : ''}">${x.us}-${x.them} ${x.us > x.them ? 'Ganó' : x.us < x.them ? 'Perdió' : 'Empató'}</b></div>`).join('')}</div>` : '';
       $('[data-leaders]').innerHTML = l ? `<div class="icard"><small>Líderes del torneo</small>
         <div class="ic-line first"><span>Primer lugar</span><b>${esc(l.first.name)} · ${l.first.pts} pts</b></div>
         <div class="ic-line"><span>Más anotador</span><b>${esc(l.scorer.name)} · ${l.scorer.pf}</b></div>

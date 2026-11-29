@@ -4,6 +4,7 @@ const SITE = 'https://site.api.espn.com/apis/site/v2/sports';
 const V2 = 'https://site.api.espn.com/apis/v2/sports';
 
 const cap = (s: string) => s.replace(/\./g, '').replace(/^./, (c) => c.toUpperCase());
+export const isToday = (d: Date) => { const k = (x: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(x); return k(d) === k(new Date()); };
 export const fDay = (d: Date) => cap(new Intl.DateTimeFormat('es-MX', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(d));
 export const fShort = (d: Date) => new Intl.DateTimeFormat('es-MX', { timeZone: TZ, day: 'numeric', month: 'short' }).format(d).replace(/\./g, '');
 export const fHour = (d: Date) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }).format(d);
@@ -324,7 +325,10 @@ export async function sportweyTeam(tournamentId: string, name: string, nextOpp =
     if (i < 0) return null;
     const r = sorted[i];
     const met = all.some((x) => x.played && ((mine(x.g.local_name) && x.g.visit_name === r.n) || (mine(x.g.visit_name) && x.g.local_name === r.n)));
-    return { name: r.n, rank: i + 1, w: r.w, e: r.e, l: r.l, pts: pts(r), form: formOf(r.n), pf: r.pf, pa: r.pa, met };
+    const h2h = all.filter((x) => x.played && ((mine(x.g.local_name) && x.g.visit_name === r.n) || (mine(x.g.visit_name) && x.g.local_name === r.n)))
+      .sort((p, q) => p.date!.getTime() - q.date!.getTime())
+      .map((x) => { const home = mine(x.g.local_name); return { date: x.date!, home, us: home ? x.a : x.b, them: home ? x.b : x.a }; });
+    return { name: r.n, rank: i + 1, w: r.w, e: r.e, l: r.l, pts: pts(r), form: formOf(r.n), pf: r.pf, pa: r.pa, met, h2h };
   })();
   const played = sorted.filter((r) => gp(r) > 0);
   const leaders = played.length ? {

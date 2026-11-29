@@ -65,7 +65,8 @@
       "pattern": "diagonal",
       "featured": true,
       "slug": "tocho",
-      "next_opponent": "Piratas"
+      "next_opponent": "Ducks",
+      "final": true
     },
     {
       "visible": true,
