@@ -367,4 +367,15 @@ html[data-theme=dark] .h2h-w{color:#5fd68a!important}html[data-theme=dark] .h2h-
 .confetti i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:confetti-fall 3s ease-in forwards}
 @keyframes confetti-fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 @media (max-width:760px){.final-banner{flex-wrap:wrap;gap:12px;padding:16px 18px}.fb-main b{font-size:24px}.fb-msg{margin:0;text-align:left;max-width:none;flex-basis:100%;font-size:16px}}
-.final-banner.champ{background:linear-gradient(135deg,#f2b705,#ffd54a)}
+
+/* Campeones: banner gigante al inicio de la página */
+.champ-hero{position:relative;margin-top:8px;border-radius:32px;overflow:hidden;text-align:center;color:#14171f;padding:56px 24px 52px;background:radial-gradient(circle at 50% 0%,#ffe27a 0%,#f2b705 55%,#d99a00 100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.champ-hero:before,.champ-hero:after{content:"";position:absolute;top:0;bottom:0;width:90px;background:repeating-linear-gradient(135deg,#0b2a5b 0 14px,#d62828 14px 28px);opacity:.92}
+.champ-hero:before{left:0}.champ-hero:after{right:0}
+.champ-hero>*{position:relative;z-index:1}
+.ch-trophy{width:92px;height:92px;color:#14171f}
+.champ-hero small{font:800 14px var(--fb);letter-spacing:.16em;text-transform:uppercase}
+.champ-hero h2{font:800 clamp(52px,11vw,132px)/.95 var(--fh);letter-spacing:-.035em;margin:0;text-transform:uppercase}
+.ch-score{margin:6px 0 0;font:800 clamp(22px,3.4vw,34px) var(--fh);background:#14171f;color:#f2b705;padding:8px 22px;border-radius:99px}
+.ch-msg{margin:0;font:700 clamp(15px,2vw,19px) var(--fb)}
+@media (max-width:760px){.champ-hero{padding:40px 46px 36px;border-radius:26px}.champ-hero h2{font-size:clamp(38px,11.5vw,56px)}.champ-hero:before,.champ-hero:after{width:34px}.ch-trophy{width:68px;height:68px}}

@@ -6,6 +6,15 @@ const accDark = t.accentFg === '#14171f';
 const statsLabels = t.statLabels;
 ---
 <div class="wrap">
+  {t.final && t.champion && t.provider === 'sportwey' && (
+    <section class="champ-hero" aria-label="Campeones">
+      <svg class="ch-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>
+      <small>{t.calLabel} · La final</small>
+      <h2>{t.name.trim().split(/\s+/)[0]}<br />Campeones</h2>
+      <p class="ch-score">{t.name.trim().split(/\s+/)[0]} {t.finalScore}{t.nextOpponent ? ` ${t.nextOpponent}` : ''}</p>
+      <p class="ch-msg">¡Somos campeones! Gracias por acompañarnos.</p>
+    </section>
+  )}
   <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.champion && t.final ? '' : t.nextOpponent} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId} data-final={t.final && !t.champion && t.provider === 'sportwey' ? '1' : undefined} data-champ={t.final && t.champion && t.provider === 'sportwey' ? '1' : undefined}>
     <div class="shero-pattern" style={`background:${t.pattern}`}></div>
     <div class="shero-body">
@@ -17,13 +26,6 @@ const statsLabels = t.statLabels;
   </section>
 
   {t.final && !t.champion && t.provider === 'sportwey' && <div class="final-banner" data-final-banner hidden></div>}
-  {t.final && t.champion && t.provider === 'sportwey' && (
-    <div class="final-banner champ">
-      <div class="fb-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div>
-      <div class="fb-main"><small>CAMPEONES · LA FINAL</small><b>{t.name.trim().split(/\s+/)[0]} {t.finalScore}{t.nextOpponent ? ` ${t.nextOpponent}` : ''}</b><span>{t.calLabel}</span></div>
-      <p class="fb-msg">¡Somos campeones!<br />Gracias por acompañarnos.</p>
-    </div>
-  )}
 
   <div class={`sgrid${t.provider === 'sportwey' ? ' sgrid-wide' : ''}`}>
     {t.provider === 'sportwey' && <div class="lj" data-lastround hidden></div>}
