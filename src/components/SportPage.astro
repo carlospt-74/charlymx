@@ -6,7 +6,7 @@ const accDark = t.accentFg === '#14171f';
 const statsLabels = t.statLabels;
 ---
 <div class="wrap">
-  <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.nextOpponent} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId} data-final={t.final && t.provider === 'sportwey' ? '1' : undefined}>
+  <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.champion && t.final ? '' : t.nextOpponent} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId} data-final={t.final && !t.champion && t.provider === 'sportwey' ? '1' : undefined} data-champ={t.final && t.champion && t.provider === 'sportwey' ? '1' : undefined}>
     <div class="shero-pattern" style={`background:${t.pattern}`}></div>
     <div class="shero-body">
       <a href="/" class="shero-back" style={`color:${t.sub}`}>← Inicio · {t.league}</a>
@@ -16,13 +16,20 @@ const statsLabels = t.statLabels;
     </div>
   </section>
 
-  {t.final && t.provider === 'sportwey' && <div class="final-banner" data-final-banner hidden></div>}
+  {t.final && !t.champion && t.provider === 'sportwey' && <div class="final-banner" data-final-banner hidden></div>}
+  {t.final && t.champion && t.provider === 'sportwey' && (
+    <div class="final-banner champ">
+      <div class="fb-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div>
+      <div class="fb-main"><small>CAMPEONES · LA FINAL</small><b>{t.name.trim().split(/\s+/)[0]} {t.finalScore}{t.nextOpponent ? ` ${t.nextOpponent}` : ''}</b><span>{t.calLabel}</span></div>
+      <p class="fb-msg">¡Somos campeones!<br />Gracias por acompañarnos.</p>
+    </div>
+  )}
 
   <div class={`sgrid${t.provider === 'sportwey' ? ' sgrid-wide' : ''}`}>
     {t.provider === 'sportwey' && <div class="lj" data-lastround hidden></div>}
     <div class="scol">
       <div>
-        <h2 class="scol-h">{t.provider === 'sportwey' ? `Próximo partido de ${t.name.trim().split(/\s+/)[0]}` : 'Próximos partidos'}</h2>
+        <h2 class="scol-h">{t.provider === 'sportwey' ? (t.final && t.champion ? 'Temporada' : `Próximo partido de ${t.name.trim().split(/\s+/)[0]}`) : 'Próximos partidos'}</h2>
         <div class="slist" data-next style={`--acc:${accDark ? t.bg : t.accent};--acc-fg:${accDark ? '#fff' : t.accentFg}`}><p class="snote">Cargando…</p></div>
         <p class="snote">Hora de Monterrey.</p>
         {t.provider === 'sportwey' && <div class="icards" data-numbers></div>}
@@ -58,6 +65,7 @@ const statsLabels = t.statLabels;
   async function run(root: HTMLElement) {
     const { path, espn, abbr, name, provider, sport, leagueid, nextopp } = root.dataset as Record<string, string>;
     const isFinal = root.dataset.final === '1';
+    const isChamp = root.dataset.champ === '1';
     const soccer = !!root.dataset.soccer;
     const cutAt = Number(root.dataset.cut || 0);
     const maxRes = Number(root.dataset.max || 0);
@@ -71,7 +79,8 @@ const statsLabels = t.statLabels;
     const trophy = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg>';
     let finalTimer = 0;
     const confetti = () => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('finalConfetti')) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches ) return;
+      try { if (sessionStorage.getItem('finalConfetti')) return; } catch {}
       try { sessionStorage.setItem('finalConfetti', '1'); } catch {}
       const box = document.createElement('div');
       box.className = 'confetti';
@@ -109,6 +118,7 @@ const statsLabels = t.statLabels;
     };
     const paintNext = (next: Game[]) => {
       if (isFinal) paintFinal(next[0]);
+      if (isChamp) confetti();
       $('[data-next]').innerHTML = next.length ? next.map((g, i) => g.unit === 'Jornada' ? `
         <div class="snext sn-j ${i === 0 ? 'first' : ''}${isFinal && i === 0 ? ' sn-final' : ''}">
           <div class="sn-top"><small>${isFinal && i === 0 ? '🏆 LA FINAL' : 'JORNADA ' + g.week}</small><b>${esc(fDay(g.date))} · ${g.tbd ? 'Hora por confirmar' : esc(fHour(g.date))}</b></div>
@@ -119,7 +129,7 @@ const statsLabels = t.statLabels;
           <div><small>${!soccer && g.week ? (g.unit === 'Carrera' ? 'CARRERA ' : g.unit ? 'JORNADA ' : 'SEM ') + g.week : fShort(g.date)}</small><b>${esc(fDay(g.date))}</b></div>
           <span>${g.race ? '' : g.home ? 'vs ' : 'en '}${esc(g.opp)}</span>
           <em>${g.tbd ? 'Hora por<br>confirmar' : esc(fHour(g.date))}<br>${esc(g.tv || g.venue)}</em>
-        </div>`).join('') : `<p class="snote">${provider === 'sportwey' ? 'No hay partido programado por ahora.' : 'No hay partidos programados por ahora.'}</p>`;
+        </div>`).join('') : `<p class="snote">${provider === 'sportwey' ? (isChamp ? '🏆 Cerramos la temporada como campeones.' : 'No hay partido programado por ahora.') : 'No hay partidos programados por ahora.'}</p>`;
     };
     // tarjetas extra (solo Sportwey): tus números, rival y líderes del torneo
     const dots = (f: string[]) => `<div class="ic-dots">${f.map((x) => `<b class="fd ${x}" title="${x === 'G' ? 'Ganó' : x === 'P' ? 'Perdió' : 'Empató'}"></b>`).join('')}</div>`;

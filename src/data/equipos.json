@@ -66,7 +66,9 @@
       "featured": true,
       "slug": "tocho",
       "next_opponent": "Ducks",
-      "final": true
+      "final": true,
+      "champion": true,
+      "final_score": "37-33"
     },
     {
       "visible": true,

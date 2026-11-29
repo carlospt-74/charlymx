@@ -128,6 +128,8 @@ content:
           - { name: featured, label: Destacar en una sección propia arriba (entre la portada y Mis proyectos), type: boolean }
           - { name: next_opponent, label: Rival del próximo partido (solo Tocho; si Sportwey aún no lo publica), type: string, description: "Ej. Piratas. Se usa mientras Sportwey no tenga el partido publicado; cuando lo publique, el sitio usa el de Sportwey. Déjalo vacío si no hay." }
           - { name: final, label: Modo final (solo Tocho: banner, tarjeta dorada y etiqueta "FINAL"), type: boolean, description: "Actívalo el día de la final y apágalo después del juego." }
+          - { name: champion, label: Campeones (solo Tocho; con Modo final activo: cambia el banner a ¡Campeones! y quita el próximo partido), type: boolean }
+          - { name: final_score, label: Marcador de la final (Búfalos primero), type: string, description: "Ej. 37-33" }
           - { name: slug, label: Dirección de su página, type: string, required: true, description: "Ej. liga-mx → charlymx.com/liga-mx/" }
 
   - name: ajustes

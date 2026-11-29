@@ -367,3 +367,4 @@ html[data-theme=dark] .h2h-w{color:#5fd68a!important}html[data-theme=dark] .h2h-
 .confetti i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;animation:confetti-fall 3s ease-in forwards}
 @keyframes confetti-fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
 @media (max-width:760px){.final-banner{flex-wrap:wrap;gap:12px;padding:16px 18px}.fb-main b{font-size:24px}.fb-msg{margin:0;text-align:left;max-width:none;flex-basis:100%;font-size:16px}}
+.final-banner.champ{background:linear-gradient(135deg,#f2b705,#ffd54a)}
