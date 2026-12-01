@@ -1,5 +1,5 @@
 ---
-title: "Campeones del grupo A: la final que ganamos desde la banca"
+title: "Campeones del grupo A: la final que ganamos y yo lesionado desde la banca"
 summary: "Terminamos 37-33 contra Ducks, con una rodilla rota, 37 segundos de angustia y una última jugada que todavía me tiene sin aliento."
 category: Flag football
 tags: [flag football, búfalos, LTFN, campeones]
@@ -60,6 +60,8 @@ Campeones.
 
 Lo más curioso es que yo no jugué un solo minuto de esa final. Pero ahí estaba, con la rodilla destrozada y la voz que no me dio para más.
 
-Gracias, Búfalos. Esta vez sí.
+Gracias, Búfalos. Esta vez sí se pudo.
+
+Ahora sigue dar gracias a Dios, operarme la rodilla, seguir las indicaciones de rehabilitación y regresar, primero Dios, en unos 10 meses más fuerte que nunca.
 
 <img src="/images/bufalos-invierno-2026-campeones-vertical.webp" alt="Póster vertical de los Búfalos, campeones del grupo A, Invierno 2026, con jugadores, trofeos y balón" style="max-width:380px;width:100%;border-radius:16px;display:block;margin:24px 0" />
