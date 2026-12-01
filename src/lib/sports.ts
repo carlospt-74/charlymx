@@ -16,6 +16,7 @@ export interface Game {
   season?: string;
   pending?: boolean;   // partido sin fecha ni cancha todavía (rival capturado a mano en el panel)
   lat?: number; lng?: number; team?: string;   // cancha y nombre de nuestro equipo (Sportwey)
+  tag?: string; neutral?: boolean;   // fase de liguilla ("Semifinal", "Final") y partido sin local/visita definido (Sportwey)
   unit?: 'Jornada' | 'Carrera'; race?: boolean;  // por defecto la jornada se llama "Semana" (NFL, MLB); en ligas amateur es "Jornada"
 }
 
@@ -225,7 +226,8 @@ function nextSunday(): Date {
 }
 
 /** Resultados, próximos partidos y tabla (calculada con los resultados) de un equipo en un torneo de Sportwey. */
-export async function sportweyTeam(tournamentId: string, name: string, nextOpp = '') {
+export interface Playoffs { semi?: string; opp?: string; score?: string; date?: string }
+export async function sportweyTeam(tournamentId: string, name: string, nextOpp = '', po: Playoffs = {}) {
   // la lista de partidos viene paginada (20 por página): se piden páginas hasta que ya no traigan partidos nuevos
   // los partidos se buscan en cualquier parte de la respuesta (arreglos con local_name y visit_name)
   const collect = (d: any): any[] => {
@@ -343,8 +345,25 @@ export async function sportweyTeam(tournamentId: string, name: string, nextOpp =
   const lastRound = lastKey ? playedAll.filter((x) => dayKey(x.date!) === lastKey)
     .sort((p, q) => q.date!.getTime() - p.date!.getTime())
     .map((x) => ({ date: x.date!, a: x.g.local_name as string, as: x.a, b: x.g.visit_name as string, bs: x.b, mine: mine(x.g.local_name) || mine(x.g.visit_name) })) : [];
-  const info = { lastRound, nums, rival, leaders: leaders && { first: leaders.first, scorer: { name: leaders.scorer.n, pf: leaders.scorer.pf }, defense: { name: leaders.defense.n, pa: leaders.defense.pa } } };
-  return { past, next, meta: me ? `Récord ${stats[0]} · ${stats[1]}` : '', groupName: 'Tabla de posiciones', rows, stats, info };
+  // liguilla capturada a mano: la semifinal se marca como tal y la final se agrega si Sportwey todavía no la publica
+  let pastOut = past, lastRoundOut: any[] = lastRound, lastRoundFinal = false;
+  const sameOpp = (g: Game, n?: string) => !!n && (plain(g.opp) === plain(n) || plain(g.opp).includes(plain(n)) || plain(n).includes(plain(g.opp)));
+  if (po.opp && po.date) {
+    const existing = games.find((g) => g.done && sameOpp(g, po.opp) && dayKey(g.date) === po.date);
+    if (existing) { existing.tag = 'Final'; lastRoundFinal = lastKey === po.date; }
+    else if (/^\d+\s*-\s*\d+$/.test(po.score || '')) {
+      const [us, them] = po.score!.split('-').map((v) => Number(v.trim()));
+      const at = new Date(`${po.date}T12:00:00-06:00`);
+      const opp = [...t.keys()].find((n) => plain(n) === plain(po.opp!)) || po.opp;
+      pastOut = [...past, { date: at, done: true, home: true, opp, us: String(us), them: String(them), res: us > them ? 'G' : us < them ? 'P' : 'E', tv: '', venue: '', tbd: false, unit: 'Jornada', team: games[0]?.team || name, tag: 'Final', neutral: true } as Game];
+      lastRoundOut = [{ date: at, a: games[0]?.team || name, as: us, b: opp, bs: them, mine: true, noTime: true }];
+      lastRoundFinal = true;
+    }
+    const semi = [...games].reverse().find((g) => g.done && g !== existing && sameOpp(g, po.semi));
+    if (semi) semi.tag = 'Semifinal';
+  }
+  const info = { lastRound: lastRoundOut, lastRoundFinal, nums, rival, leaders: leaders && { first: leaders.first, scorer: { name: leaders.scorer.n, pf: leaders.scorer.pf }, defense: { name: leaders.defense.n, pa: leaders.defense.pa } } };
+  return { past: pastOut, next, meta: me ? `Récord ${stats[0]} · ${stats[1]}` : '', groupName: 'Tabla de posiciones', rows, stats, info };
 }
 
 // ───────── Fórmula 1 (Jolpica, sucesora de Ergast): api.jolpi.ca ─────────

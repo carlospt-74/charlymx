@@ -76,7 +76,7 @@ const onColor = (hex: string) => (lum(hex) > 0.45 ? '#14171f' : '#ffffff');
 export interface Team {
   key: string; league: string; name: string; abbr: string; espn: string; crest: string; slug: string; href: string;
   path: string; soccer: boolean; cut: number; tableTitle: string; tableNote: string; calUrl: string;
-  live: boolean; maxResults: number; statLabels: string[]; external: boolean; featured: boolean; prefix: string; calLabel: string; nextOpponent: string; final: boolean; champion: boolean; finalScore: string;
+  live: boolean; maxResults: number; statLabels: string[]; external: boolean; featured: boolean; prefix: string; calLabel: string; nextOpponent: string; final: boolean; champion: boolean; finalScore: string; playoffs: string;
   provider: string; sportId: number; leagueId: number;
   bg: string; accent: string; accentFg: string; sub: string; link: string; strip: string; pattern: string;
 }
@@ -99,7 +99,8 @@ export function getTeams(): Team[] {
       return {
         key: `${slug}-${i}`, league: t.league, name: t.name, abbr: (t.abbr || '').toUpperCase(),
         espn: (t.espn_id || (L.soccer || L.provider ? '' : t.abbr) || '').toString().toLowerCase(),
-        crest: t.crest || '', slug, href: L.live ? `/${slug}/` : (t.url || L.calUrl), external: !L.live, featured: t.featured === true, prefix: t.prefix === 'Mi' ? 'Mi' : 'Mis', nextOpponent: (t.next_opponent || '').toString().trim(), final: t.final === true, champion: t.champion === true, finalScore: (t.final_score || '').toString().trim(), calLabel: L.calLabel || (L.provider === 'sportwey' ? 'Sportwey' : L.provider === 'mlbstats' ? 'MLB.com' : 'ESPN'),
+        crest: t.crest || '', slug, href: L.live ? `/${slug}/` : (t.url || L.calUrl), external: !L.live, featured: t.featured === true, prefix: t.prefix === 'Mi' ? 'Mi' : 'Mis', nextOpponent: (t.next_opponent || '').toString().trim(), final: t.final === true, champion: t.champion === true, finalScore: (t.final_score || '').toString().trim(),
+        playoffs: t.final === true && t.champion === true ? JSON.stringify({ semi: (t.semifinal_opp || '').toString().trim(), opp: (t.next_opponent || '').toString().trim(), score: (t.final_score || '').toString().trim(), date: (t.final_date || '').toString().trim() }) : '', calLabel: L.calLabel || (L.provider === 'sportwey' ? 'Sportwey' : L.provider === 'mlbstats' ? 'MLB.com' : 'ESPN'),
         path: L.path, soccer: L.soccer, cut: L.cut, tableTitle: L.tableTitle, tableNote: L.tableNote, calUrl: L.calUrl,
         live: L.live, maxResults: L.maxResults, statLabels: L.statLabels,
         provider: L.provider || 'espn', sportId: L.sportId || 0, leagueId: L.leagueId || 0,

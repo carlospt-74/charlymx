@@ -8,7 +8,7 @@ const teams = getTeams().filter((t) => t.featured === featured);
   <div class="sec-head"><h2>{featured ? 'En la cancha' : 'Mis equipos'}</h2><span class="sub-note">Se actualiza solo · hora de Monterrey</span></div>
   <div class={`teams-grid${featured && teams.length === 1 ? ' solo' : ''}`}>
     {teams.map((t) => (
-      <a class="tcard" href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} {...(t.live ? { 'data-tcard': '' } : {})} data-soccer={t.soccer ? '1' : ''} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.champion && t.final ? '' : t.nextOpponent} data-final={t.final && !t.champion && t.provider === 'sportwey' ? '1' : undefined} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId}
+      <a class="tcard" href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} {...(t.live ? { 'data-tcard': '' } : {})} data-soccer={t.soccer ? '1' : ''} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.champion && t.final ? '' : t.nextOpponent} data-playoffs={t.playoffs || undefined} data-final={t.final && !t.champion && t.provider === 'sportwey' ? '1' : undefined} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId}
          style={`--tc-bg:${t.bg};--tc-accent:${t.accent};--tc-accent-fg:${t.accentFg};--tc-sub:${t.sub};--tc-link:${t.link};--tc-strip:${t.strip}`}>
         <div class="tcard-strip"></div>
         <div class="tcard-body">
@@ -34,7 +34,7 @@ const teams = getTeams().filter((t) => t.featured === featured);
   import type { Game } from '../lib/sports';
 
   document.querySelectorAll<HTMLElement>('[data-tcard]').forEach(async (card) => {
-    const { path, espn, abbr, name, provider, sport, leagueid, nextopp } = card.dataset as Record<string, string>;
+    const { path, espn, abbr, name, provider, sport, leagueid, nextopp, playoffs } = card.dataset as Record<string, string>;
     const soccer = !!card.dataset.soccer;
     const q = (s: string) => card.querySelector<HTMLElement>(s)!;
     try {
@@ -42,7 +42,7 @@ const teams = getTeams().filter((t) => t.featured === featured);
       let last: Game | undefined;
       let next: Game | undefined;
       if (provider === 'mlbstats' || provider === 'sportwey' || provider === 'jolpica') {
-        const d = (provider === 'jolpica' ? await f1Driver(espn) : provider === 'sportwey' ? await sportweyTeam(espn, name, nextopp || '') : await mlbTeam(espn, Number(sport), Number(leagueid), name));
+        const d = (provider === 'jolpica' ? await f1Driver(espn) : provider === 'sportwey' ? await sportweyTeam(espn, name, nextopp || '', (() => { try { return playoffs ? JSON.parse(playoffs) : {}; } catch { return {}; } })()) : await mlbTeam(espn, Number(sport), Number(leagueid), name));
         meta = d.meta; last = d.past[d.past.length - 1]; next = d.next[0];
       } else {
         const id = await resolveTeam(path, espn, abbr, name);
@@ -66,10 +66,10 @@ const teams = getTeams().filter((t) => t.featured === featured);
       } else if (last) {
         const homeName = last.home ? name : last.opp, awayName = last.home ? last.opp : name;
         const hs = last.home ? last.us : last.them, as = last.home ? last.them : last.us;
-        const cap = soccer || !last.week ? `${last.stage ? last.stage + ' · ' : 'Último partido · '}${fDay(last.date)} · Final` : `${last.unit || 'Semana'} ${last.week} · Final`;
+        const cap = last.tag === 'Final' ? `La final · ${fDay(last.date)}` : last.tag ? `${last.tag} · ${fDay(last.date)} · Final` : soccer || !last.week ? `${last.stage ? last.stage + ' · ' : 'Último partido · '}${fDay(last.date)} · Final` : `${last.unit || 'Semana'} ${last.week} · Final`;
         q('[data-last]').innerHTML = `<div class="tcap">${esc(cap)}</div>
           <div class="tscore"><div class="${last.home ? 'us' : ''}"><small>${esc(homeName)}</small><b>${esc(hs)}</b></div>
-          <em>${last.home ? 'en casa' : 'de visita'}</em>
+          <em>${last.neutral ? 'vs' : last.home ? 'en casa' : 'de visita'}</em>
           <div class="r ${last.home ? '' : 'us'}"><small>${esc(awayName)}</small><b>${esc(as)}</b></div></div>`;
       } else q('[data-last]').innerHTML = '<div class="tcap">Aún no hay partidos jugados</div>';
       if (next) {

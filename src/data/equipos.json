@@ -68,7 +68,9 @@
       "next_opponent": "Ducks",
       "final": true,
       "champion": true,
-      "final_score": "37-33"
+      "final_score": "37-33",
+      "final_date": "2026-11-29",
+      "semifinal_opp": "Piratas"
     },
     {
       "visible": true,

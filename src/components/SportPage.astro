@@ -15,7 +15,7 @@ const statsLabels = t.statLabels;
       <p class="ch-msg">¡Somos campeones! Gracias por acompañarnos.</p>
     </section>
   )}
-  <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.champion && t.final ? '' : t.nextOpponent} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId} data-final={t.final && !t.champion && t.provider === 'sportwey' ? '1' : undefined} data-champ={t.final && t.champion && t.provider === 'sportwey' ? '1' : undefined}>
+  <section class="shero" style={`background:${t.bg}`} data-sport data-soccer={soccer ? '1' : ''} data-cut={t.cut} data-max={t.maxResults} data-path={t.path} data-espn={t.espn} data-abbr={t.abbr} data-name={t.name} data-nextopp={t.champion && t.final ? '' : t.nextOpponent} data-playoffs={t.playoffs || undefined} data-provider={t.provider} data-sport={t.sportId} data-leagueid={t.leagueId} data-final={t.final && !t.champion && t.provider === 'sportwey' ? '1' : undefined} data-champ={t.final && t.champion && t.provider === 'sportwey' ? '1' : undefined}>
     <div class="shero-pattern" style={`background:${t.pattern}`}></div>
     <div class="shero-body">
       <a href="/" class="shero-back" style={`color:${t.sub}`}>← Inicio · {t.league}</a>
@@ -65,7 +65,8 @@ const statsLabels = t.statLabels;
   if (root) run(root);
 
   async function run(root: HTMLElement) {
-    const { path, espn, abbr, name, provider, sport, leagueid, nextopp } = root.dataset as Record<string, string>;
+    const { path, espn, abbr, name, provider, sport, leagueid, nextopp, playoffs } = root.dataset as Record<string, string>;
+    const po = (() => { try { return playoffs ? JSON.parse(playoffs) : {}; } catch { return {}; } })();
     const isFinal = root.dataset.final === '1';
     const isChamp = root.dataset.champ === '1';
     const soccer = !!root.dataset.soccer;
@@ -143,8 +144,8 @@ const statsLabels = t.statLabels;
         lj.hidden = !lr.length;
         if (lr.length) {
           const day = new Intl.DateTimeFormat('es-MX', { timeZone: 'America/Monterrey', weekday: 'long', day: 'numeric', month: 'long' }).format(lr[0].date).replace(',', '');
-          lj.innerHTML = `<div class="lj-h"><h2>Última jornada de la liga</h2><span>${esc(day.charAt(0).toUpperCase() + day.slice(1))}</span></div>
-            <div class="lj-grid">${lr.map((g) => `<div class="lj-card${g.mine ? ' mine' : ''}"><small>${esc(fDay(g.date))} · ${esc(fHour(g.date))}</small>
+          lj.innerHTML = `<div class="lj-h"><h2>${info?.lastRoundFinal ? 'La final de la liga' : 'Última jornada de la liga'}</h2><span>${esc(day.charAt(0).toUpperCase() + day.slice(1))}</span></div>
+            <div class="lj-grid">${lr.map((g) => `<div class="lj-card${g.mine ? ' mine' : ''}"><small>${esc(fDay(g.date))} · ${g.noTime ? 'La final' : esc(fHour(g.date))}</small>
               <div class="lj-row${g.as > g.bs ? ' w' : ''}"><span>${esc(g.a)}</span><b>${g.as}</b></div>
               <div class="lj-row${g.bs > g.as ? ' w' : ''}"><span>${esc(g.b)}</span><b>${g.bs}</b></div></div>`).join('')}</div>`;
         }
@@ -177,8 +178,8 @@ const statsLabels = t.statLabels;
     const paintResults = (past: Game[]) => {
       const list = past.slice().reverse().slice(0, maxRes || undefined);
       $('[data-results]').innerHTML = list.length ? list.map((g) => `
-        <div class="sres"><small>${!soccer && g.week ? (g.unit === 'Carrera' ? 'R' : g.unit ? 'J' : 'S') + g.week : fShort(g.date)}</small>
-        <span>${g.race ? '' : g.home ? 'vs ' : 'en '}${esc(g.opp)}${g.stage ? ` <small>· ${esc(g.stage)}</small>` : ''}</span><b>${g.race ? esc(g.us) : esc(g.us) + '-' + esc(g.them)}</b>${g.res ? res(g.res) : '<i></i>'}</div>`).join('') : '<p class="snote">Aún no hay partidos jugados.</p>';
+        <div class="sres"><small>${g.tag ? esc(g.tag) : !soccer && g.week ? (g.unit === 'Carrera' ? 'R' : g.unit ? 'J' : 'S') + g.week : fShort(g.date)}</small>
+        <span>${g.race || g.neutral ? '' : g.home ? 'vs ' : 'en '}${esc(g.opp)}${g.stage ? ` <small>· ${esc(g.stage)}</small>` : ''}</span><b>${g.race ? esc(g.us) : esc(g.us) + '-' + esc(g.them)}</b>${g.res ? res(g.res) : '<i></i>'}</div>`).join('') : '<p class="snote">Aún no hay partidos jugados.</p>';
       const streak = past.slice(-5).reverse().map((g) => g.res).join(' ');
       $('[data-note]').textContent = streak ? `Racha reciente: ${streak}` : '';
     };
@@ -195,7 +196,7 @@ const statsLabels = t.statLabels;
 
     try {
       if (provider === 'mlbstats' || provider === 'sportwey' || provider === 'jolpica') {
-        const d = (provider === 'jolpica' ? await f1Driver(espn) : provider === 'sportwey' ? await sportweyTeam(espn, name, nextopp || '') : await mlbTeam(espn, Number(sport), Number(leagueid), name));
+        const d = (provider === 'jolpica' ? await f1Driver(espn) : provider === 'sportwey' ? await sportweyTeam(espn, name, nextopp || '', po) : await mlbTeam(espn, Number(sport), Number(leagueid), name));
         paintNext(d.next.slice(0, provider === 'sportwey' ? 1 : 4));
         if ((d as any).info) paintInfo((d as any).info);
         paintResults(d.past);

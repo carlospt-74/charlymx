@@ -130,6 +130,8 @@ content:
           - { name: final, label: Modo final (solo Tocho: banner, tarjeta dorada y etiqueta "FINAL"), type: boolean, description: "Actívalo el día de la final y apágalo después del juego." }
           - { name: champion, label: Campeones (solo Tocho; con Modo final activo: cambia el banner a ¡Campeones! y quita el próximo partido), type: boolean }
           - { name: final_score, label: Marcador de la final (Búfalos primero), type: string, description: "Ej. 37-33" }
+          - { name: final_date, label: Fecha de la final (AAAA-MM-DD), type: string, description: "Ej. 2026-11-29. Se usa para agregar la final a Resultados y a Última jornada si Sportwey aún no la publica." }
+          - { name: semifinal_opp, label: Rival de la semifinal, type: string, description: "Ej. Piratas. Su último juego se marca como Semifinal en Resultados." }
           - { name: slug, label: Dirección de su página, type: string, required: true, description: "Ej. liga-mx → charlymx.com/liga-mx/" }
 
   - name: ajustes
