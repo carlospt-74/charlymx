@@ -379,3 +379,5 @@ html[data-theme=dark] .h2h-w{color:#5fd68a!important}html[data-theme=dark] .h2h-
 .ch-score{margin:6px 0 0;font:800 clamp(22px,3.4vw,34px) var(--fh);background:#14171f;color:#f2b705;padding:8px 22px;border-radius:99px}
 .ch-msg{margin:0;font:700 clamp(15px,2vw,19px) var(--fb)}
 @media (max-width:760px){.champ-hero{padding:40px 46px 36px;border-radius:26px}.champ-hero h2{font-size:clamp(38px,11.5vw,56px)}.champ-hero:before,.champ-hero:after{width:34px}.ch-trophy{width:68px;height:68px}}
+
+.article-cover.full{aspect-ratio:auto;max-height:none;display:flex;justify-content:center}.article-cover.full img{width:auto;max-width:100%;height:auto;max-height:640px;border-radius:28px}

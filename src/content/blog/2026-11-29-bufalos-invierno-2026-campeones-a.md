@@ -6,6 +6,7 @@ tags: [flag football, búfalos, LTFN, campeones]
 date: 2026-11-29
 cover: /images/bufalos-invierno-2026-campeones.webp
 cover_position: 50% 78%
+cover_full: true
 featured: true
 draft: false
 ---
@@ -16,7 +17,9 @@ Hay películas deportivas que uno ve y piensa: "eso nunca pasa en la vida real".
 
 Este año los Búfalos fuimos subcampeones del grupo C en la primavera, subcampeones del grupo B en el verano (con boleto a la A) y ahora, en el invierno, **campeones del grupo A**. Pero esta nota no va de la lista de trofeos. Va de cómo se ganó el último.
 
-<img src="/images/bufalos-invierno-2026-campeones.webp" alt="Póster de los Búfalos con el equipo, el trofeo y el texto Campeones Grupo A Invierno 2026" style="max-width:520px;width:100%;border-radius:16px;display:block;margin:24px 0" />
+<img src="/images/bufalos-invierno-2026-equipo.webp" alt="Los Búfalos con el uniforme blanco y el trofeo de campeones, después de la final" style="max-width:560px;width:100%;border-radius:16px;display:block;margin:24px 0" />
+
+*Los Búfalos con el trofeo, campeones del grupo A.*
 
 ## El golpe antes del final
 
@@ -64,4 +67,6 @@ Gracias, Búfalos. Esta vez sí se pudo.
 
 Ahora sigue dar gracias a Dios, operarme la rodilla, seguir las indicaciones de rehabilitación y regresar, primero Dios, en unos 10 meses más fuerte que nunca.
 
-<img src="/images/bufalos-invierno-2026-campeones-vertical.webp" alt="Póster vertical de los Búfalos, campeones del grupo A, Invierno 2026, con jugadores, trofeos y balón" style="max-width:380px;width:100%;border-radius:16px;display:block;margin:24px 0" />
+<img src="/images/bufalos-invierno-2026-charly-trofeo.webp" alt="Charly, con el número 14 del uniforme blanco de los Búfalos, sostiene el trofeo de campeón y levanta el pulgar" style="max-width:380px;width:100%;border-radius:16px;display:block;margin:24px 0" />
+
+*Con el trofeo en la mano, aunque la rodilla me dejó en la banca.*

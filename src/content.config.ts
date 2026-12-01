@@ -13,6 +13,7 @@ const blog = defineCollection({
     date: z.coerce.date(),
     cover: z.string().nullish(),
     cover_position: z.string().nullish(),
+    cover_full: z.boolean().nullish().transform((v) => !!v),
     featured: z.boolean().nullish().transform((v) => !!v),
     draft: z.boolean().nullish().transform((v) => !!v),
   }),
