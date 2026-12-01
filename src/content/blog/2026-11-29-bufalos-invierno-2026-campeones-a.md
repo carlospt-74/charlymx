@@ -20,7 +20,7 @@ Este año los Búfalos fuimos subcampeones del grupo C en la primavera, subcampe
 
 ## El golpe antes del final
 
-Al cierre del torneo me lesioné la rodilla, y no fue un tropiezo: ruptura del ligamento cruzado anterior y del menisco. Adiós a jugar la liguilla.
+Al cierre del torneo me lesioné la rodilla, y no fue un tropiezo: ruptura del ligamento cruzado anterior y del menisco. Adiós a jugar los playoffs.
 
 Pero hay cosas que no se negocian. Fui a la semifinal y fui a la final, con la rodilla vendada y la playera puesta, a apoyar a mi equipo. Y descubrí algo que ya sospechaba: **me pongo más nervioso en la banca que dentro de la cancha**. Adentro uno corre, hace, decide. Afuera solo puede mirar, gritar y rezar.
 
