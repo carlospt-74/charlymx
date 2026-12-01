@@ -4,7 +4,7 @@ summary: "Armé un portal solo de buenas noticias, reales y verificadas, que se 
 category: IA
 tags: [buenas noticias, inteligencia artificial, claude, proyectos]
 date: 2026-08-28
-featured: true
+featured: false
 cover: /images/buenas-noticias.webp
 draft: false
 ---

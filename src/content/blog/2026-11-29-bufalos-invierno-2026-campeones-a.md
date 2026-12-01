@@ -6,7 +6,7 @@ tags: [flag football, búfalos, LTFN, campeones]
 date: 2026-11-29
 cover: /images/bufalos-invierno-2026-campeones.webp
 cover_position: 50% 78%
-featured: false
+featured: true
 draft: false
 ---
 

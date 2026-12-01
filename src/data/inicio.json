@@ -5,6 +5,12 @@
   "intro": "Llevo 28 años en tecnología. En mis ratos libres construyo cosas como Buenas Noticias, juego flag football y escribo sobre IA, deportes y fé.",
   "photos": [
     {
+      "image": "/images/bufalos-invierno-2026-campeones-vertical.webp",
+      "position": "50% 50%",
+      "title": "Campeones",
+      "caption": "Grupo A · Invierno 2026"
+    },
+    {
       "image": "/images/flag-football.webp",
       "position": "0% 50%",
       "title": "#14",
