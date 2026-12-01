@@ -7,7 +7,7 @@ date: 2026-11-29
 cover: /images/bufalos-invierno-2026-campeones.webp
 cover_position: 50% 78%
 featured: false
-draft: true
+draft: false
 ---
 
 *Los Búfalos, campeones del grupo A, Invierno 2026.*
