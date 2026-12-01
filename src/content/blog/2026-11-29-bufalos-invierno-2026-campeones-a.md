@@ -1,0 +1,65 @@
+---
+title: "Campeones del grupo A: la final que ganamos desde la banca"
+summary: "Terminamos 37-33 contra Ducks, con una rodilla rota, 37 segundos de angustia y una última jugada que todavía me tiene sin aliento."
+category: Flag football
+tags: [flag football, búfalos, LTFN, campeones]
+date: 2026-11-29
+cover: /images/bufalos-invierno-2026-campeones.webp
+cover_position: 50% 55%
+featured: false
+draft: true
+---
+
+*Los Búfalos, campeones del grupo A, Invierno 2026.*
+
+Hay películas deportivas que uno ve y piensa: "eso nunca pasa en la vida real". Pues el domingo pasó. Y yo lo vi desde la banca.
+
+Este año los Búfalos fuimos subcampeones del grupo C en la primavera, subcampeones del grupo B en el verano (con boleto a la A) y ahora, en el invierno, **campeones del grupo A**. Pero esta nota no va de la lista de trofeos. Va de cómo se ganó el último.
+
+<img src="/images/bufalos-invierno-2026-campeones.webp" alt="Póster de los Búfalos con el equipo, el trofeo y el texto Campeones Grupo A Invierno 2026" style="max-width:520px;width:100%;border-radius:16px;display:block;margin:24px 0" />
+
+## El golpe antes del final
+
+Al cierre del torneo me lesioné la rodilla, y no fue un tropiezo: ruptura del ligamento cruzado anterior y del menisco. Adiós a jugar la liguilla.
+
+Pero hay cosas que no se negocian. Fui a la semifinal y fui a la final, con la rodilla vendada y la playera puesta, a apoyar a mi equipo. Y descubrí algo que ya sospechaba: **me pongo más nervioso en la banca que dentro de la cancha**. Adentro uno corre, hace, decide. Afuera solo puede mirar, gritar y rezar.
+
+Para esta historia, ese detalle importa mucho.
+
+## Primer tiempo: golpe por golpe
+
+El juego empezó parejo, de esos que no te dejan respirar. Las dos ofensivas estaban prendidas: **tres anotaciones por equipo** en el primer tiempo. Nos fuimos al medio tiempo empatados **21-21**.
+
+## Segundo tiempo: el momento en que todo se puso feo
+
+El rival arrancó mejor la segunda mitad y se fue arriba **33-21**. Doce puntos abajo en una final. Esa es la parte de la película donde la música baja y alguien dice "hay que reorganizarnos".
+
+Y nos reorganizamos.
+
+Una **intercepción** y una defensa que detuvo al rival nos metieron de nuevo al partido: **33-29**. Cuatro puntos. Ya se podía respirar otra vez.
+
+## La jugada
+
+En la siguiente ofensiva sacamos una de engaño: una corrida y un pase hacia atrás. El rival reclamaba que el pase había sido ilegal. Nuestros jugadores no se detuvieron: siguieron la jugada y **anotaron**. **35-33, arriba.**
+
+Luego vino la conversión de dos puntos, y la hicimos buena. **37-33.**
+
+## Los últimos 37 segundos
+
+Faltando **37 segundos**, Ducks tenía el balón y venía avanzando bien. Llegaron hasta nuestra yarda 12. Nadie en la banca hablaba.
+
+Con unos **8 segundos** en el reloj, su QB salió en una corrida que parecía de anotación. Y entonces, justo antes de entrar a la zona, nuestro rush se recuperó y le hizo el **sack**.
+
+Ya no tenían tiempos fuera. Su QB creyó que había anotado y no se dio cuenta del sack. Perdió segundos recuperando su bandera. Se apuraron para sacar la última jugada, lanzaron el pase, y su receptor atrapó el balón **pisando fuera de la cancha**. La anotación no contó.
+
+Se acabó el tiempo.
+
+## 37-33
+
+Campeones.
+
+Lo más curioso es que yo no jugué un solo minuto de esa final. Pero ahí estaba, con la rodilla destrozada y la voz que no me dio para más.
+
+Gracias, Búfalos. Esta vez sí.
+
+<img src="/images/bufalos-invierno-2026-campeones-vertical.webp" alt="Póster vertical de los Búfalos, campeones del grupo A, Invierno 2026, con jugadores, trofeos y balón" style="max-width:380px;width:100%;border-radius:16px;display:block;margin:24px 0" />
