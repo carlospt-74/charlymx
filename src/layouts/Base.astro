@@ -4,8 +4,8 @@ import ajustes from '../data/ajustes.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string; active?: string; image?: string; analytics?: boolean; noindex?: boolean }
-const { title, description = ajustes.description, active, image = '/images/og-default.jpg', analytics = true, noindex = false } = Astro.props;
+interface Props { title?: string; description?: string; active?: string; image?: string }
+const { title, description = ajustes.description, active, image = '/images/og-default.jpg' } = Astro.props;
 const fullTitle = title ? `${title} · Charly` : 'Charly · Proyectos, ideas y pasiones';
 const ogImage = new URL(image, Astro.site).href;
 ---
@@ -21,8 +21,24 @@ const ogImage = new URL(image, Astro.site).href;
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    {analytics && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="29ddcfa1-7125-4eda-b735-a24885ba51f5"></script>}
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <script is:inline>
+      // ?no_medir=1 excluye este navegador de Umami; ?no_medir=0 lo vuelve a contar (corre antes del script de Umami)
+      (() => {
+        try {
+          const v = new URLSearchParams(location.search).get('no_medir');
+          if (v !== '1' && v !== '0') return;
+          if (v === '1') localStorage.setItem('umami.disabled', '1'); else localStorage.removeItem('umami.disabled');
+          addEventListener('DOMContentLoaded', () => {
+            const n = document.createElement('div');
+            n.textContent = v === '1' ? 'Listo: este navegador ya no se cuenta en Umami.' : 'Este navegador vuelve a contarse en Umami.';
+            n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;padding:12px 18px;border-radius:99px;background:#14171f;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.25)';
+            document.body.appendChild(n);
+            setTimeout(() => n.remove(), 5000);
+          });
+        } catch (e) {}
+      })();
+    </script>
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="29ddcfa1-7125-4eda-b735-a24885ba51f5"></script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
