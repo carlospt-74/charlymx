@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Volver a contar mis visitas" analytics={false} noindex={true}>
+  <div class="wrap" style="padding:96px var(--pad) 120px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+    <span class="kicker">Analítica</span>
+    <h1 style="font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.03em" data-msg>Volver a contar mis visitas</h1>
+    <p class="lead" data-detail>Activando…</p>
+    <a href="/" class="btn btn-blue">Ir al inicio</a>
+  </div>
+</Base>
+<script is:inline>
+  (() => {
+    const h = document.querySelector('[data-msg]'), d = document.querySelector('[data-detail]');
+    try {
+      localStorage.removeItem('umami.disabled');
+      h.textContent = 'Listo: este navegador vuelve a contarse.';
+      d.textContent = 'Tus visitas a charlymx.com desde este navegador se registrarán otra vez en Umami.';
+    } catch (e) {
+      h.textContent = 'No se pudo guardar el ajuste.';
+      d.textContent = 'Este navegador bloquea el almacenamiento local (por ejemplo, en modo privado). Prueba en una ventana normal.';
+    }
+  })();
+</script>

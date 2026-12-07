@@ -4,8 +4,8 @@ import ajustes from '../data/ajustes.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title?: string; description?: string; active?: string; image?: string }
-const { title, description = ajustes.description, active, image = '/images/og-default.jpg' } = Astro.props;
+interface Props { title?: string; description?: string; active?: string; image?: string; analytics?: boolean; noindex?: boolean }
+const { title, description = ajustes.description, active, image = '/images/og-default.jpg', analytics = true, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · Charly` : 'Charly · Proyectos, ideas y pasiones';
 const ogImage = new URL(image, Astro.site).href;
 ---
@@ -21,7 +21,8 @@ const ogImage = new URL(image, Astro.site).href;
         document.documentElement.dataset.theme = t;
       })();
     </script>
-    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="29ddcfa1-7125-4eda-b735-a24885ba51f5"></script>
+    {analytics && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="29ddcfa1-7125-4eda-b735-a24885ba51f5"></script>}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
